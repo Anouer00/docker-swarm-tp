@@ -48,7 +48,7 @@ On règle `--update-parallelism` (combien de tâches à la fois), `--update-dela
 Les secrets Docker sont chiffrés dans le journal Raft, envoyés seulement aux nœuds qui en ont besoin, et montés en mémoire (tmpfs) dans `/run/secrets/`. Beaucoup mieux que de mettre un mot de passe dans une variable d'environnement.
 
 ## Test de résilience vu dans le cours
-Cluster de 3 nœuds, service nginx à 5 réplicas. On arrête Docker sur un worker avec `systemctl stop docker` : les tâches de ce nœud passent en `Shutdown/Failed`, et le manager en recrée ailleurs pour retrouver les 5 réplicas. (Je ne l'ai pas encore fait sur mon cluster.)
+Cluster de 3 nœuds, service nginx à 5 réplicas. On arrête Docker sur un worker avec `systemctl stop docker` : les tâches de ce nœud passent en `Shutdown/Failed`, et le manager en recrée ailleurs pour retrouver les 5 réplicas. (Je l'ai refait sur mon cluster au TP2 en éteignant DOCKER2 : la tâche est repartie sur DOCKER3.)
 
 ## À retenir
 Managers = cerveau + Raft, workers = exécution, quorum indispensable, service = état voulu, routing mesh, overlay, rolling update, secrets, et les stacks pour tout ce qui est multi-services.
