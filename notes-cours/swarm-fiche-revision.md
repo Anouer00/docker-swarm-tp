@@ -49,6 +49,7 @@ Les secrets Docker sont chiffrés dans le journal Raft, envoyés seulement aux n
 
 ## Test de résilience vu dans le cours
 Cluster de 3 nœuds, service nginx à 5 réplicas. On arrête Docker sur un worker avec `systemctl stop docker` : les tâches de ce nœud passent en `Shutdown/Failed`, et le manager en recrée ailleurs pour retrouver les 5 réplicas. (Je l'ai refait sur mon cluster au TP2 en éteignant DOCKER2 : la tâche est repartie sur DOCKER3.)
+Au TP4 j'ai fait pareil avec un **manager** (3 managers) : le cluster reste administrable avec 2 managers sur 3, le nœud arrêté passe `Down/Unreachable`, ses tâches sans contrainte sont recréées ailleurs, et Swarm ne rééquilibre pas quand le nœud revient. À noter aussi : un `docker swarm join` raté peut laisser un nœud fantôme (`Unknown`) à supprimer avec `docker node rm --force`, et un clone de VM avec une horloge décalée ne peut pas rejoindre le cluster (certificat « pas encore valide »).
 
 ## À retenir
 Managers = cerveau + Raft, workers = exécution, quorum indispensable, service = état voulu, routing mesh, overlay, rolling update, secrets, et les stacks pour tout ce qui est multi-services.
