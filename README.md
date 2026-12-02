@@ -1,12 +1,14 @@
-# Clusteurisation de conteneurs – Docker Swarm
+# Docker Swarm : mes TP
 
-Dépôt de rendu des TP du cours **« Clusteurisation de conteneurs »** (Docker Swarm).
+**Anouer OUERGHI** – M2 IW
+Cours : *Clusteurisation de conteneurs* (Docker Swarm)
 
-| TP | Sujet | Statut |
-|----|-------|--------|
-| [TP1](TP1-docker-swarm/README.md) | Installation et validation d'un cluster Docker Swarm (3 VM Debian 12) | ✅ Terminé et validé |
+Ici je dépose mes TP du cours, un dossier par TP, avec mon compte rendu, les scripts que j'ai utilisés et des captures d'écran.
 
-- `notes-cours/` : mes notes de révision sur le cours (architecture, quorum, services, réseau, secrets…).
-- Chaque TP a son dossier avec : un `README.md` (compte rendu expliqué), `scripts/`, `captures/` et `preuves/`.
+| TP | Sujet | État |
+|----|-------|------|
+| [TP1](TP1-docker-swarm/README.md) | Installer et valider un cluster Swarm sur 3 VM Debian 12 | Fait et validé |
 
-> Règle suivie pour tous les TP : **aucun secret dans le dépôt** (jetons de jointure Swarm, mots de passe…). Les captures sont recadrées pour ne pas les montrer.
+Le dossier `notes-cours/` contient mes notes de révision du cours.
+
+Une règle que je me suis fixée : aucun secret dans le dépôt (jeton de jointure Swarm, mots de passe). Sur les captures, le jeton est masqué ou la zone est recadrée.
