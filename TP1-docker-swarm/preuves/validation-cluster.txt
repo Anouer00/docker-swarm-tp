@@ -1,0 +1,26 @@
+== Validation TP1 Swarm - 2026-12-02T10:57:25+01:00 ==
+
+-- docker info (extrait Swarm)
+ Swarm: active
+  Is Manager: true
+  Managers: 1
+  Nodes: 3
+  Autolock Managers: false
+
+-- docker node ls
+HOSTNAME   STATUS   AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+DOCKER1    Ready    Active         Leader           29.10.1
+DOCKER2    Ready    Active                          29.10.1
+DOCKER3    Ready    Active                          29.10.1
+
+-- Services déployés (attendu : aucun)
+(aucun)
+
+== Contrôles ==
+[ OK ] Etat Swarm = active
+[ OK ] Nombre de noeuds = 3
+[ OK ] Managers = 1
+[ OK ] Noeuds Ready/Active = 3
+[ OK ] Services deployes = 0
+Leader : DOCKER1
+(Les identifiants de nœuds et le jeton de jointure sont volontairement omis.)
