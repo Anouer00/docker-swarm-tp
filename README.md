@@ -8,6 +8,7 @@ Ici je dépose mes TP du cours, un dossier par TP, avec mon compte rendu, les sc
 | TP | Sujet | État |
 |----|-------|------|
 | [TP1](TP1-docker-swarm/README.md) | Installer et valider un cluster Swarm sur 3 VM Debian 12 | Fait et validé |
+| [TP2](TP2-docker-swarm-resilience/README.md) | Déployer un service, le faire évoluer et tester la résilience (panne d'un worker) | Fait et validé |
 
 Le dossier `notes-cours/` contient mes notes de révision du cours.
 
