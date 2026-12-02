@@ -11,6 +11,7 @@ Ici je dépose mes TP du cours, un dossier par TP, avec mon compte rendu, les sc
 | [TP2](TP2-docker-swarm-resilience/README.md) | Déployer un service, le faire évoluer et tester la résilience (panne d'un worker) | Fait et validé |
 | [TP3](TP3-docker-stack-vote/README.md) | Déployer une application multi-tiers (vote) avec Docker Stack, mise à l'échelle | Fait et validé |
 | [TP4](TP4-docker-swarm-managers/README.md) | Ajouter deux managers (3 managers au total), comprendre le quorum Raft, test de panne d'un manager | Fait et validé |
+| [TP5](TP5-docker-swarm-rolling-update/README.md) | Mettre à jour un service : build d'une image personnalisée, distribution, rolling update, rollback | Fait et validé |
 
 Le dossier `notes-cours/` contient mes notes de révision du cours.
 
