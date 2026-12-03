@@ -53,5 +53,7 @@ Au TP4 j'ai fait pareil avec un **manager** (3 managers) : le cluster reste admi
 
 Au TP5 : mise à jour progressive de `tp3_vote` avec `docker service update` (`--update-parallelism 1`, `--update-delay 10s`, `--update-monitor 30s`, `--update-failure-action rollback`, `--update-order stop-first`), puis `docker service rollback`. Une image construite sur un nœud n'existe que sur ce nœud : sans registre, il faut la distribuer avant (`docker save` / `scp` / `docker load`). `service update` et `service rollback` changent le service dans le cluster mais pas le fichier Compose, qui peut donc diverger ; les tâches recréées ne reviennent pas forcément sur le même nœud.
 
+Au TP6 : les **secrets** (`docker secret create`, `--secret`, `secrets:` + `external: true` dans le Compose). Un secret est montable dans les conteneurs autorisés sous forme de fichier (`/run/secrets/<nom>`), n'apparaît pas dans la spécification du service (contrairement à une variable d'environnement, visible dans `docker service inspect`) et est chiffré dans le Raft ; `docker secret inspect` ne montre que des métadonnées. Pour PostgreSQL, `POSTGRES_PASSWORD_FILE` ne sert qu'à initialiser une base vide : sur un volume déjà initialisé, il faut garder la même valeur (ou faire `ALTER ROLE`). Un secret est immuable (rotation = nouveau secret) et ne protège pas contre root sur le nœud.
+
 ## À retenir
 Managers = cerveau + Raft, workers = exécution, quorum indispensable, service = état voulu, routing mesh, overlay, rolling update, secrets, et les stacks pour tout ce qui est multi-services.
